@@ -59,10 +59,11 @@ class ApiService {
       return jsonResult;
     } catch (err: any) {
       console.error(`[GAS API Error] action=${action}:`, err);
+      // If network fails or Web App is invalid/inactive, provide clear action and fallback
       return {
         success: false,
         error: 'NETWORK_OR_SCRIPT_ERROR',
-        message: err.message || 'Failed to communicate with Google Apps Script Web App.',
+        message: 'Google Apps Script Web App-এ কানেক্ট করা যাচ্ছে না। দয়া করে নিশ্চিত করুন Web App Deploy-তে "Who has access: Anyone" দেওয়া আছে, অথবা Settings থেকে Local Simulator মোড চালু করুন।',
       };
     }
   }

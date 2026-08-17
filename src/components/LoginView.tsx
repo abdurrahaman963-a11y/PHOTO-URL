@@ -224,8 +224,24 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onOpenSett
             {error && (
               <div id="login-error-msg" className="p-3 bg-rose-950/60 border border-rose-800/60 rounded-xl text-xs text-rose-200 flex items-start gap-2 animate-in fade-in">
                 <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-                <div>
+                <div className="flex-1">
                   <span>{error}</span>
+                  {error.includes('Google Apps Script') && (
+                    <div className="mt-2 pt-2 border-t border-rose-800/40 flex items-center justify-between">
+                      <span className="text-[11px] text-rose-300">Fast Local Mode-এ সুইচ করবেন?</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const conf = { scriptUrl: '', spreadsheetId: '', driveRootFolderId: '', isLiveMode: false };
+                          localStorage.setItem('gapp_user_config_v1', JSON.stringify(conf));
+                          window.location.reload();
+                        }}
+                        className="px-2.5 py-1 bg-rose-900/60 hover:bg-rose-800 text-rose-200 rounded-lg text-[11px] font-bold border border-rose-700 transition"
+                      >
+                        Switch to Local Mode
+                      </button>
+                    </div>
+                  )}
                   {error.includes('not been created') && (
                     <div className="mt-1 text-slate-300 text-[11px]">
                       Ask the school administrator to open <span className="font-semibold text-white">Admin Console</span> &gt; <span className="font-semibold text-white">School Password Setup</span> to create the password.

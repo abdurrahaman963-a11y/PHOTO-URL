@@ -32,3 +32,14 @@ export function formatPhotoFileName(className: string, roll: string | number, st
   
   return `${cleanClass}_${cleanRoll}_${cleanName}_${dateStr}_${timeStr}.jpg`;
 }
+
+// Extract clean Drive Folder ID even if the user inputs a full Google Drive URL
+export function extractDriveFolderId(input: string): string {
+  const clean = String(input || '').trim();
+  if (!clean) return '';
+  const match = clean.match(/\/folders\/([a-zA-Z0-9_-]+)/i);
+  if (match && match[1]) {
+    return match[1];
+  }
+  return clean;
+}

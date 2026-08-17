@@ -1362,6 +1362,15 @@ function handleGetAuditLogs(sessionToken) {
   return createJsonResponse({ success: true, data: logs });
 }
 
+function onOpen() {
+  var ui = SpreadsheetApp.getUi();
+  ui.createMenu("📷 PhotoSync Pro")
+    .addItem("🚀 1-Click System Setup (Create Tabs & Drive Folders)", "setupInitialSystem")
+    .addSeparator()
+    .addItem("🔄 Re-sync Drive Folders", "setupInitialSystem")
+    .addToUi();
+}
+
 function setupInitialSystem() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var rootFolder = getOrCreateRootFolder();
@@ -1420,6 +1429,12 @@ function setupInitialSystem() {
     tokenSheet.appendRow(["TOKEN", "DRIVE_FILE_ID", "TAB", "ROLL", "FILE_NAME", "CREATED_AT"]);
     tokenSheet.getRange(1, 1, 1, 6).setBackground("#334155").setFontColor("#ffffff").setFontWeight("bold");
     tokenSheet.setFrozenRows(1);
+  }
+
+  try {
+    SpreadsheetApp.getUi().alert("✅ Success! All 10 Class Tabs and Google Drive subfolders created successfully in 'Student_Photos_Archive'!");
+  } catch (e) {
+    Logger.log("Setup completed successfully.");
   }
 }
 

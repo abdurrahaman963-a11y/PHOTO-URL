@@ -33,6 +33,7 @@ import {
 import { ClassTabInfo, AuditLogEntry, AuthSession, DriveSettings, DriveTestResult } from '../types';
 import { api } from '../services/api';
 import { LocalStorageBackend } from '../services/localStorageBackend';
+import { extractDriveFolderId } from '../services/crypto';
 
 interface AdminPanelViewProps {
   session: AuthSession;
@@ -125,26 +126,29 @@ export const AdminPanelView: React.FC<AdminPanelViewProps> = ({
 
   // --- Google Drive Actions ---
   const handleTestDriveConnection = async () => {
-    if (!rootFolderInput.trim()) {
+    const cleanFolderId = extractDriveFolderId(rootFolderInput);
+    if (!cleanFolderId) {
       setDriveTestResult({
         connected: false,
-        message: 'Please enter a Google Drive Root Folder ID to test.',
+        message: 'Please enter a valid Google Drive Root Folder ID or URL to test.',
       });
       return;
     }
 
+    // Auto-clean input in UI
+    setRootFolderInput(cleanFolderId);
     setDriveTesting(true);
     setDriveTestResult(null);
     setDriveActionMsg(null);
 
     try {
-      const res = await api.testDriveConnection(rootFolderInput.trim(), session.token);
+      const res = await api.testDriveConnection(cleanFolderId, session.token);
       if (res.success && res.data) {
         setDriveTestResult(res.data);
       } else {
         setDriveTestResult({
           connected: false,
-          folderId: rootFolderInput.trim(),
+          folderId: cleanFolderId,
           message: res.message || res.error || 'Connection test failed. Verify Folder ID.',
         });
       }
@@ -160,17 +164,19 @@ export const AdminPanelView: React.FC<AdminPanelViewProps> = ({
 
   const handleSaveRootDriveFolder = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!rootFolderInput.trim()) {
-      alert('Please enter a valid Google Drive Root Folder ID.');
+    const cleanFolderId = extractDriveFolderId(rootFolderInput);
+    if (!cleanFolderId) {
+      alert('Please enter a valid Google Drive Root Folder ID or URL.');
       return;
     }
 
+    setRootFolderInput(cleanFolderId);
     setDriveSaving(true);
     setDriveActionMsg(null);
 
     try {
       const res = await api.saveDriveSettings(
-        rootFolderInput.trim(),
+        cleanFolderId,
         driveSettings.rootFolderName || 'Student_Photos_Archive',
         session.token
       );
