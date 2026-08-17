@@ -1,0 +1,6 @@
+{
+  "name": "Student Photo Management - Drive & Sheets",
+  "description": "Mobile-first direct camera photo capture and student photo management synced to Google Sheets and Google Drive with secure tab-wise PIN authentication and compact short URLs.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
